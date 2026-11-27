@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Evaluación · Emociones y cine (6° Básico)</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dce3ee;
+    --ink: #132033;
+    --ink-soft: #4a586e;
+    --primary: #1b365d;
+    --primary-mid: #2b548f;
+    --accent: #0f766e;
+    --logrado: #0f766e;
+    --logrado-bg: #e6f4f1;
+    --parcial: #b45309;
+    --parcial-bg: #fef3c7;
+    --nologrado: #be123c;
+    --nologrado-bg: #ffe4e6;
+    --alert: #9f1239;
+    --shadow: 0 4px 16px rgba(19, 32, 51, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 20px 16px 48px;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #132847 0%, #1e4273 60%, #165e63 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .badge-curso {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  header.hero h1 {
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-toggle {
+    background: #ffffff;
+    color: var(--primary);
+    border: 2px solid #ffffff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-toggle:hover {
+    background: #e6eef9;
+    transform: translateY(-1px);
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+  }
+
+  .meta-item span.label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 600;
+  }
+
+  .meta-item strong {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--primary-mid);
+  }
+
+  .kpi-card:nth-child(2) { border-top-color: #0f766e; }
+  .kpi-card:nth-child(3) { border-top-color: #2563eb; }
+  .kpi-card:nth-child(4) { border-top-color: #b45309; }
+
+  .kpi-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* Sections / Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  @media (min-width: 920px) {
+    .grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+
+  .grid-2 section.card {
+    margin-bottom: 0;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .card-sub {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  /* Legend pills */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+
+  .pill-logrado { background: var(--logrado-bg); color: #0b5751; border-color: #99d5cc; }
+  .pill-parcial { background: var(--parcial-bg); color: #853d06; border-color: #f6c478; }
+  .pill-nologrado { background: var(--nologrado-bg); color: #910e30; border-color: #f5a3b5; }
+
+  /* Horizontal Bar Chart */
+  .hbar-wrap {
+    position: relative;
+    padding-top: 26px;
+  }
+
+  .hbar-row {
+    margin-bottom: 16px;
+  }
+
+  .hbar-row:last-child { margin-bottom: 0; }
+
+  .hbar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+  }
+
+  .hbar-title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hbar-status {
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .hbar-track-area {
+    position: relative;
+    height: 30px;
+    background: #eef2f7;
+    border-radius: 8px;
+    border: 1px solid #d7e0ec;
+    overflow: visible;
+  }
+
+  .hbar-fill {
+    height: 100%;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hbar-fill:hover { opacity: 0.9; }
+
+  .threshold-line {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 2px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .threshold-50 {
+    left: 50%;
+    border-left: 2px dashed #b45309;
+  }
+
+  .threshold-75 {
+    left: 75%;
+    border-left: 2px dashed #0f766e;
+  }
+
+  .threshold-tag {
+    position: absolute;
+    top: -22px;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .tag-50 { left: 50%; background: #fef3c7; color: #853d06; border: 1px solid #f59e0b; }
+  .tag-75 { left: 75%; background: #e6f4f1; color: #0b5751; border: 1px solid #0f766e; }
+
+  /* Stacked Bar Chart */
+  .sbar-row {
+    margin-bottom: 16px;
+  }
+  .sbar-row:last-child { margin-bottom: 0; }
+
+  .sbar-track {
+    display: flex;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+  }
+
+  .sbar-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: filter 0.15s ease;
+  }
+
+  .sbar-seg:hover { filter: brightness(1.08); }
+
+  .seg-logrado { background-color: #0f766e; }
+  .seg-parcial {
+    background-color: #d97706;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.16),
+      rgba(255,255,255,0.16) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+  .seg-nologrado {
+    background-color: #be123c;
+    background-image: radial-gradient(rgba(255,255,255,0.28) 1.5px, transparent 1.5px);
+    background-size: 8px 8px;
+  }
+
+  /* Difficulty Chart */
+  .diff-container {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .diff-chart {
+    min-width: 1080px;
+    position: relative;
+    height: 290px;
+    border-left: 2px solid #94a3b8;
+    border-bottom: 2px solid #94a3b8;
+    margin: 24px 16px 12px 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 8px;
+    background: linear-gradient(to top, rgba(226,232,240,0.22) 1px, transparent 1px);
+    background-size: 100% 25%;
+  }
+
+  .y-axis-label {
+    position: absolute;
+    left: -44px;
+    transform: translateY(50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .ref-h-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .ref-085 {
+    bottom: 85%;
+    border-color: #be123c;
+  }
+
+  .ref-030 {
+    bottom: 30%;
+    border-color: #b45309;
+  }
+
+  .ref-h-tag {
+    position: absolute;
+    right: 6px;
+    top: -20px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .tag-085 { background: #ffe4e6; color: #910e30; border: 1px solid #f43f5e; }
+  .tag-030 { background: #fef3c7; color: #853d06; border: 1px solid #f59e0b; }
+
+  .diff-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    flex: 1;
+    border-right: 1px dashed #cbd5e1;
+    padding: 0 6px;
+    position: relative;
+  }
+
+  .diff-group:last-child { border-right: none; }
+
+  .diff-bars-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .diff-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    width: 78px;
+  }
+
+  .diff-bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 4px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.72rem;
+    transition: transform 0.12s ease;
+    z-index: 2;
+  }
+
+  .diff-bar:hover { transform: scaleY(1.02); filter: brightness(1.06); }
+
+  .diff-bar.out-range {
+    background: #1e40af;
+    border: 2px solid #be123c;
+  }
+
+  .diff-bar.in-range {
+    background: #0f766e;
+  }
+
+  .out-badge {
+    position: absolute;
+    top: -24px;
+    background: #be123c;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .diff-x-labels {
+    min-width: 1080px;
+    display: flex;
+    margin: 0 16px 0 48px;
+    padding: 0 8px;
+  }
+
+  .diff-x-group {
+    flex: 1;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    border-right: 1px dashed #cbd5e1;
+    padding: 0 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .diff-x-group:last-child { border-right: none; }
+
+  .diff-x-items {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 0.71rem;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .diff-x-items span {
+    width: 78px;
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  .diff-ind-badge {
+    display: inline-block;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: auto;
+  }
+
+  /* Histogram */
+  .hist-chart {
+    position: relative;
+    height: 230px;
+    border-left: 2px solid #94a3b8;
+    border-bottom: 2px solid #94a3b8;
+    margin: 22px 12px 34px 38px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+
+  .hist-bin {
+    flex: 1;
+    max-width: 68px;
+    margin: 0 4px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+  }
+
+  .hist-bar {
+    width: 100%;
+    background: #2b548f;
+    border-radius: 6px 6px 0 0;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .hist-bar:hover { background: #1b365d; }
+
+  .hist-label {
+    position: absolute;
+    bottom: -26px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .grade-4-line {
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    bottom: 0;
+    border-left: 3px dashed #be123c;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .grade-4-tag {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffe4e6;
+    color: #910e30;
+    border: 1px solid #f43f5e;
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--surface-alt);
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  tr:hover td { background: #f8fafc; }
+
+  .num { text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* Reflection / Decision section */
+  .questions-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .q-card {
+    background: var(--surface-alt);
+    border-left: 5px solid var(--primary-mid);
+    border-radius: 10px;
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-card:nth-child(2) { border-left-color: #0f766e; }
+  .q-card:nth-child(3) { border-left-color: #b45309; }
+
+  .q-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .q-card p {
+    font-size: 0.96rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Raw Data Drawer/Section */
+  #rawDataSection {
+    display: none;
+    border: 2px solid var(--primary-mid);
+  }
+
+  #rawDataSection.open {
+    display: block;
+  }
+
+  .sub-table-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 18px 0 8px;
+  }
+
+  /* Floating Tooltip */
+  #tooltip {
+    position: fixed;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    max-width: 290px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+    z-index: 9999;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+
+  @media (max-width: 600px) {
+    header.hero { padding: 20px 18px; }
+    section.card { padding: 16px; }
+    .hbar-meta { flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="tooltip" role="tooltip"></div>
+
+<div class="container">
+  <!-- 1. ENCABEZADO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="badge-curso">6° Básico · Reporte de Evaluación</span>
+        <h1>Emociones y cine</h1>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-toggle" id="toggleDataBtn" aria-expanded="false" aria-controls="rawDataSection">
+          📋 Ver datos de cada gráfico
+        </button>
+      </div>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="label">Instrumento</span>
+        <strong>Rúbrica analítica (7,0 pts)</strong>
+      </div>
+      <div class="meta-item">
+        <span class="label">Objetivo(s) de aprendizaje</span>
+        <strong>Según indicadores declarados en la planilla (I1–I5)</strong>
+      </div>
+      <div class="meta-item">
+        <span class="label">Cobertura evaluada</span>
+        <strong>18 estudiantes · 11 ítems / criterios</strong>
+      </div>
+      <div class="meta-item">
+        <span class="label">Parámetros de calificación</span>
+        <strong>Exigencia 60 % (4,0) · Umbrales 50 % y 75 %</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. CUATRO CIFRAS CLAVE -->
+  <section class="kpi-grid" aria-label="Indicadores clave del curso">
+    <div class="kpi-card">
+      <div class="kpi-label">Estudiantes evaluados</div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-sub">100 % de registros con código (E1–E18)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Promedio de nota</div>
+      <div class="kpi-value">6,26</div>
+      <div class="kpi-sub">Escala 1,0 a 7,0 (mín. 4,6 · máx. 7,0)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">% con nota 4,0 o más</div>
+      <div class="kpi-value">100,0 %</div>
+      <div class="kpi-sub">18 de 18 estudiantes sobre exigencia</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">% de logro promedio</div>
+      <div class="kpi-value">90,0 %</div>
+      <div class="kpi-sub">89,96 % del puntaje total (6,30 / 7,00 pts)</div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DESPLEGABLE: VER DATOS -->
+  <section class="card" id="rawDataSection" aria-label="Tablas de datos de los gráficos">
+    <div class="card-header">
+      <h2>Tablas de datos respaldadas (Gráficos 1 a 4)</h2>
+      <button type="button" class="btn-toggle" style="border-color: var(--primary); padding: 5px 12px; font-size:0.82rem;" onclick="toggleRawData()">✕ Cerrar tablas</button>
+    </div>
+    <p class="card-sub">Valores exactos extraídos de las hojas <em>Especificaciones</em>, <em>Resultados</em> y <em>Resumen</em>.</p>
+
+    <div class="sub-table-title">Tabla A · Logro promedio y distribución por nivel en cada indicador</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th class="num">% Logro prom.</th>
+            <th class="num">Nivel del curso</th>
+            <th class="num">✓ Logrado (≥75%)</th>
+            <th class="num">◐ Parcial (50–74%)</th>
+            <th class="num">✕ No logrado (&lt;50%)</th>
+          </tr>
+        </thead>
+        <tbody id="tableIndicatorsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sub-table-title">Tabla B · Dificultad por ítem o criterio (agrupados por indicador)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ítem</th>
+            <th>Criterio</th>
+            <th class="num">Indicador</th>
+            <th class="num">Puntaje máx.</th>
+            <th class="num">Prom. obtenido</th>
+            <th class="num">Dificultad (0–1)</th>
+            <th>Estado rango (0,30–0,85)</th>
+          </tr>
+        </thead>
+        <tbody id="tableItemsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sub-table-title">Tabla C · Distribución de notas del curso (Histograma)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tramo de nota</th>
+            <th class="num">Cantidad de estudiantes</th>
+            <th class="num">% del curso</th>
+            <th>Códigos</th>
+          </tr>
+        </thead>
+        <tbody id="tableHistBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GRÁFICOS 3 Y 4 -->
+  <div class="grid-2">
+    <!-- 3. BARRAS HORIZONTALES LOGRO POR INDICADOR -->
+    <section class="card" aria-label="Logro promedio por indicador">
+      <div class="card-header">
+        <h2>Logro promedio por indicador</h2>
+      </div>
+      <p class="card-sub">Líneas verticales marcan los umbrales de <strong>Parcialmente logrado (50 %)</strong> y <strong>Logrado (75 %)</strong>.</p>
+      <div class="hbar-wrap" id="hbarContainer">
+        <div class="threshold-tag tag-50">50 % Parcial</div>
+        <div class="threshold-tag tag-75">75 % Logrado</div>
+        <div class="threshold-line threshold-50"></div>
+        <div class="threshold-line threshold-75"></div>
+      </div>
+    </section>
+
+    <!-- 4. BARRAS APILADAS POR NIVEL -->
+    <section class="card" aria-label="Estudiantes por nivel de logro en cada indicador">
+      <div class="card-header">
+        <h2>Estudiantes por nivel de logro</h2>
+      </div>
+      <p class="card-sub">Distribución de los 18 estudiantes según su porcentaje de logro en cada indicador.</p>
+      <div class="legend">
+        <span class="pill pill-logrado">✓ Logrado (≥ 75 %)</span>
+        <span class="pill pill-parcial">◐ Parcialmente logrado (50–74 %)</span>
+        <span class="pill pill-nologrado">✕ No logrado (&lt; 50 %)</span>
+      </div>
+      <div id="stackedContainer"></div>
+    </section>
+  </div>
+
+  <!-- 5. GRÁFICO DE DIFICULTAD POR ÍTEM -->
+  <section class="card" aria-label="Dificultad por ítem agrupada por indicador">
+    <div class="card-header">
+      <h2>Dificultad por ítem (agrupada por indicador)</h2>
+    </div>
+    <p class="card-sub">Índice = promedio obtenido / puntaje máximo. Rango esperado entre <strong>0,30</strong> y <strong>0,85</strong>; los ítems fuera de ese rango muestran la etiqueta <strong>▲ &gt;0,85</strong>.</p>
+    <div class="legend">
+      <span class="pill" style="background:#e6f4f1; color:#0b5751; border-color:#99d5cc;">■ Dentro de rango (0,30 a 0,85)</span>
+      <span class="pill" style="background:#dbeafe; color:#1e3a8a; border-color:#be123c;">▲ Fuera de rango (&gt; 0,85 · Muy fácil)</span>
+    </div>
+    <div class="diff-container">
+      <div class="diff-chart" id="diffChart">
+        <span class="y-axis-label" style="bottom: 100%;">1,00</span>
+        <span class="y-axis-label" style="bottom: 75%;">0,75</span>
+        <span class="y-axis-label" style="bottom: 50%;">0,50</span>
+        <span class="y-axis-label" style="bottom: 25%;">0,25</span>
+        <span class="y-axis-label" style="bottom: 0%;">0,00</span>
+
+        <div class="ref-h-line ref-085"><span class="ref-h-tag tag-085">Umbral superior 0,85</span></div>
+        <div class="ref-h-line ref-030"><span class="ref-h-tag tag-030">Umbral inferior 0,30</span></div>
+      </div>
+      <div class="diff-x-labels" id="diffXLabels"></div>
+    </div>
+  </section>
+
+  <!-- GRÁFICOS 6 Y 7 -->
+  <div class="grid-2">
+    <!-- 6. HISTOGRAMA DE NOTAS -->
+    <section class="card" aria-label="Histograma de notas">
+      <div class="card-header">
+        <h2>Distribución de notas (escala 1,0 a 7,0)</h2>
+      </div>
+      <p class="card-sub">Frecuencia de notas por tramo. La línea vertical indica la nota mínima de aprobación (<strong>4,0</strong>).</p>
+      <div class="hist-chart" id="histChart">
+        <div class="grade-4-line"><span class="grade-4-tag">Nota 4,0 (60 %)</span></div>
+      </div>
+    </section>
+
+    <!-- 7. ESTUDIANTES QUE REQUIEREN APOYO -->
+    <section class="card" aria-label="Estudiantes que requieren apoyo">
+      <div class="card-header">
+        <h2>Estudiantes que requieren apoyo</h2>
+      </div>
+      <p class="card-sub">Criterio: nota bajo 4,0 <strong>o</strong> dos o más indicadores no logrados (&lt; 50 %).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th class="num">Nota</th>
+              <th>Indicadores no logrados</th>
+            </tr>
+          </thead>
+          <tbody id="supportTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8. PARA LA DECISIÓN DE MEJORA -->
+  <section class="card" aria-label="Para la decisión de mejora">
+    <div class="card-header">
+      <h2>Para la decisión de mejora</h2>
+    </div>
+    <p class="card-sub">Preguntas orientadoras generadas a partir de los patrones observados en indicadores e ítems:</p>
+    <div class="questions-list">
+      <div class="q-card">
+        <span class="q-tag">Observación 1 · Patrón de aprendizaje en todo un indicador (I5)</span>
+        <p>En el <strong>Indicador 5</strong> (<em>Argumenta las decisiones audiovisuales y las relaciona con conceptos psicológicos</em>), ambos ítems (<strong>C10</strong> y <strong>C11</strong>) presentan exactamente la misma dificultad (<strong>0,806</strong>) y concentran los únicos casos de nivel No logrado (<strong>E6</strong> y <strong>E10</strong>, ambos con 28,6 %) más 5 estudiantes en nivel Parcial: ¿qué apoyos de modelamiento escrito o guías de análisis necesitan los estudiantes para transferir los conceptos psicológicos trabajados en clases a la argumentación de su propio cortometraje?</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">Observación 2 · Dificultad muy alta (sobre 0,85) en todos los ítems de producción (I1–I4)</span>
+        <p>Los 9 criterios asociados al producto audiovisual (<strong>C1 a C9</strong>, correspondientes a los indicadores 1, 2, 3 y 4) superan el umbral referencial de 0,85, llegando a <strong>1,000</strong> en C8 y C9 (100 % con puntaje máximo): ¿los descriptores de la rúbrica en estos criterios están capturando con suficiente precisión las diferencias de calidad entre producciones, o conviene ajustar sus niveles de exigencia para discriminar mejor el desempeño creativo y técnico?</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">Observación 3 · Homogeneidad interna entre ítems de un mismo indicador</span>
+        <p>Dentro de cada indicador, todos sus ítems muestran índices de dificultad idénticos (<strong>0,913</strong> en C1–C3; <strong>0,976</strong> en C4–C5; <strong>0,897</strong> en C6–C7; <strong>1,000</strong> en C8–C9; <strong>0,806</strong> en C10–C11), sin que ningún ítem aislado caiga respecto de sus pares: ¿los criterios de cada indicador están evaluando dimensiones realmente independientes entre sí, o la corrección tiende a asignar un puntaje global similar a todos los criterios que pertenecen a una misma dimensión?</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const indicators = [
+    {
+      num: 1,
+      short: "I1 · Emoción y evolución",
+      full: "Representa una emoción y su evolución mediante recursos audiovisuales, integrando aspectos psicológicos asociados a ella.",
+      avg: 91.3,
+      logrado: 13,
+      parcial: 5,
+      nologrado: 0
+    },
+    {
+      num: 2,
+      short: "I2 · Lenguaje cinematográfico",
+      full: "Utiliza intencionadamente recursos visuales del lenguaje cinematográfico para comunicar la emoción.",
+      avg: 97.6,
+      logrado: 17,
+      parcial: 1,
+      nologrado: 0
+    },
+    {
+      num: 3,
+      short: "I3 · Recursos sonoros",
+      full: "Selecciona y utiliza recursos sonoros que potencian la narrativa audiovisual y la expresión emocional.",
+      avg: 89.7,
+      logrado: 13,
+      parcial: 5,
+      nologrado: 0
+    },
+    {
+      num: 4,
+      short: "I4 · Propuesta propia y creativa",
+      full: "Construye una propuesta audiovisual mediante decisiones expresivas propias y no estereotipadas para comunicar la emoción.",
+      avg: 100.0,
+      logrado: 18,
+      parcial: 0,
+      nologrado: 0
+    },
+    {
+      num: 5,
+      short: "I5 · Argumentación psicológica",
+      full: "Argumenta las decisiones audiovisuales y las relaciona con conceptos psicológicos trabajados en clases.",
+      avg: 80.6,
+      logrado: 11,
+      parcial: 5,
+      nologrado: 2
+    }
+  ];
+
+  const items = [
+    { num: 1, code: "C1", label: "C1: Desarrolla una representación audiovisual coherente con las características de la emoción seleccionada.", ind: 1, max: 0.58, avg: 0.529, diff: 0.913 },
+    { num: 2, code: "C2", label: "C2: Evolución audiovisual de la emoción", ind: 1, max: 0.58, avg: 0.529, diff: 0.913 },
+    { num: 3, code: "C3", label: "C3: Integración de aspectos psicológicos.", ind: 1, max: 0.59, avg: 0.538, diff: 0.913 },
+    { num: 4, code: "C4", label: "C4: Uso intencionado de elementos del lenguaje cinematográfico", ind: 2, max: 0.70, avg: 0.683, diff: 0.976 },
+    { num: 5, code: "C5", label: "C5: Coherencia de los recursos visuales con la emoción representada", ind: 2, max: 0.70, avg: 0.683, diff: 0.976 },
+    { num: 6, code: "C6", label: "C6: Selección pertinente de recursos sonoros", ind: 3, max: 0.525, avg: 0.471, diff: 0.897 },
+    { num: 7, code: "C7", label: "C7: Contribución de los recursos sonoros a la narrativa y expresión emocional", ind: 3, max: 0.525, avg: 0.471, diff: 0.897 },
+    { num: 8, code: "C8", label: "C8: Desarrolla una propuesta narrativa propia a partir de la interpretación de la emoción que desarrolló en las clases.", ind: 4, max: 0.35, avg: 0.350, diff: 1.000 },
+    { num: 9, code: "C9", label: "C9: Utiliza recursos audiovisuales de manera creativa, evitando representaciones literales o predecibles.", ind: 4, max: 0.35, avg: 0.350, diff: 1.000 },
+    { num: 10, code: "C10", label: "C10: Identificación y fundamentación de tres recursos audiovisuales.", ind: 5, max: 1.05, avg: 0.846, diff: 0.806 },
+    { num: 11, code: "C11", label: "C11: Relación entre los recursos audiovisuales y la emoción representada.", ind: 5, max: 1.05, avg: 0.846, diff: 0.806 }
+  ];
+
+  const students = [
+    { code: "E1", nota: 6.5, inds: [71.4, 100, 100, 100, 100] },
+    { code: "E2", nota: 6.4, inds: [100, 100, 71.4, 100, 85.7] },
+    { code: "E3", nota: 7.0, inds: [100, 100, 100, 100, 100] },
+    { code: "E4", nota: 7.0, inds: [100, 100, 100, 100, 100] },
+    { code: "E5", nota: 6.4, inds: [100, 100, 100, 100, 71.4] },
+    { code: "E6", nota: 4.9, inds: [71.4, 100, 100, 100, 28.6] },
+    { code: "E7", nota: 6.3, inds: [71.4, 100, 85.7, 100, 100] },
+    { code: "E8", nota: 6.7, inds: [100, 100, 71.4, 100, 100] },
+    { code: "E9", nota: 7.0, inds: [100, 100, 100, 100, 100] },
+    { code: "E10", nota: 4.6, inds: [100, 71.4, 71.4, 100, 28.6] },
+    { code: "E11", nota: 7.0, inds: [100, 100, 100, 100, 100] },
+    { code: "E12", nota: 6.7, inds: [100, 100, 71.4, 100, 100] },
+    { code: "E13", nota: 6.0, inds: [71.4, 100, 100, 100, 78.6] },
+    { code: "E14", nota: 6.1, inds: [100, 85.7, 100, 100, 71.4] },
+    { code: "E15", nota: 6.0, inds: [100, 100, 100, 100, 57.1] },
+    { code: "E16", nota: 5.6, inds: [85.7, 100, 85.7, 100, 57.1] },
+    { code: "E17", nota: 5.7, inds: [71.4, 100, 85.7, 100, 71.4] },
+    { code: "E18", nota: 6.7, inds: [100, 100, 71.4, 100, 100] }
+  ];
+
+  // Tooltip logic
+  const tooltip = document.getElementById("tooltip");
+  function bindTooltip(el, htmlText) {
+    el.addEventListener("mouseenter", (e) => {
+      tooltip.innerHTML = htmlText;
+      tooltip.style.opacity = "1";
+      moveTooltip(e);
+    });
+    el.addEventListener("mousemove", moveTooltip);
+    el.addEventListener("mouseleave", () => {
+      tooltip.style.opacity = "0";
+    });
+  }
+  function moveTooltip(e) {
+    const pad = 14;
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    const rect = tooltip.getBoundingClientRect();
+    if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+    if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
+    tooltip.style.left = x + "px";
+    tooltip.style.top = y + "px";
+  }
+
+  function formatDec(n, d = 1) {
+    return n.toFixed(d).replace(".", ",");
+  }
+
+  function getLevelInfo(pct) {
+    if (pct >= 75) return { text: "✓ Logrado", color: "#0f766e", cls: "pill-logrado" };
+    if (pct >= 50) return { text: "◐ Parcialmente logrado", color: "#b45309", cls: "pill-parcial" };
+    return { text: "✕ No logrado", color: "#be123c", cls: "pill-nologrado" };
+  }
+
+  // 3. Render Horizontal Bars
+  const hbarContainer = document.getElementById("hbarContainer");
+  indicators.forEach(ind => {
+    const lvl = getLevelInfo(ind.avg);
+    const row = document.createElement("div");
+    row.className = "hbar-row";
+    row.innerHTML = `
+      <div class="hbar-meta">
+        <span class="hbar-title">${ind.short}</span>
+        <span class="hbar-status"><span class="pill ${lvl.cls}">${lvl.text}</span></span>
+      </div>
+      <div class="hbar-track-area">
+        <div class="hbar-fill" style="width:${ind.avg}%; background:${lvl.color};">
+          ${formatDec(ind.avg, 1)} %
+        </div>
+      </div>
+    `;
+    const fill = row.querySelector(".hbar-fill");
+    bindTooltip(fill, `<strong>Indicador ${ind.num}</strong><br>${ind.full}<br><strong>Logro promedio:</strong> ${formatDec(ind.avg, 1)} % (${lvl.text})`);
+    hbarContainer.appendChild(row);
+  });
+
+  // 4. Render Stacked Bars
+  const stackedContainer = document.getElementById("stackedContainer");
+  indicators.forEach(ind => {
+    const total = ind.logrado + ind.parcial + ind.nologrado;
+    const pLog = (ind.logrado / total) * 100;
+    const pPar = (ind.parcial / total) * 100;
+    const pNo = (ind.nologrado / total) * 100;
+
+    const row = document.createElement("div");
+    row.className = "sbar-row";
+    row.innerHTML = `
+      <div class="hbar-meta">
+        <span class="hbar-title">${ind.short}</span>
+        <span class="hbar-status" style="color:var(--ink-soft);">✓ ${ind.logrado} · ◐ ${ind.parcial} · ✕ ${ind.nologrado}</span>
+      </div>
+      <div class="sbar-track">
+        ${ind.logrado > 0 ? `<div class="sbar-seg seg-logrado" style="width:${pLog}%">✓ ${ind.logrado}</div>` : ""}
+        ${ind.parcial > 0 ? `<div class="sbar-seg seg-parcial" style="width:${pPar}%">◐ ${ind.parcial}</div>` : ""}
+        ${ind.nologrado > 0 ? `<div class="sbar-seg seg-nologrado" style="width:${pNo}%">✕ ${ind.nologrado}</div>` : ""}
+      </div>
+    `;
+    const segs = row.querySelectorAll(".sbar-seg");
+    segs.forEach(seg => {
+      let detail = "";
+      if (seg.classList.contains("seg-logrado")) detail = `✓ Logrado: <strong>${ind.logrado} estudiantes</strong> (${formatDec(pLog, 1)} %)`;
+      if (seg.classList.contains("seg-parcial")) detail = `◐ Parcialmente logrado: <strong>${ind.parcial} estudiantes</strong> (${formatDec(pPar, 1)} %)`;
+      if (seg.classList.contains("seg-nologrado")) detail = `✕ No logrado: <strong>${ind.nologrado} estudiantes</strong> (${formatDec(pNo, 1)} %)`;
+      bindTooltip(seg, `<strong>Indicador ${ind.num}</strong><br>${detail}`);
+    });
+    stackedContainer.appendChild(row);
+  });
+
+  // 5. Render Difficulty Chart grouped by Indicator
+  const diffChart = document.getElementById("diffChart");
+  const diffXLabels = document.getElementById("diffXLabels");
+  indicators.forEach(ind => {
+    const groupItems = items.filter(it => it.ind === ind.num);
+    const grpDiv = document.createElement("div");
+    grpDiv.className = "diff-group";
+
+    const barsRow = document.createElement("div");
+    barsRow.className = "diff-bars-row";
+
+    const xGrpDiv = document.createElement("div");
+    xGrpDiv.className = "diff-x-group";
+    const xItemsRow = document.createElement("div");
+    xItemsRow.className = "diff-x-items";
+
+    groupItems.forEach(it => {
+      const out = it.diff > 0.85 || it.diff < 0.30;
+      const col = document.createElement("div");
+      col.className = "diff-col";
+
+      const bar = document.createElement("div");
+      bar.className = "diff-bar " + (out ? "out-range" : "in-range");
+      bar.style.height = (it.diff * 100) + "%";
+      bar.innerHTML = `${out ? '<span class="out-badge">▲ &gt;0,85</span>' : ''}<span>${formatDec(it.diff, 2)}</span>`;
+
+      bindTooltip(bar, `<strong>${it.label}</strong><br>Indicador ${it.ind} · Máx: ${formatDec(it.max, 3)} pts<br>Promedio obtenido: ${formatDec(it.avg, 3)} pts<br><strong>Dificultad:</strong> ${formatDec(it.diff, 3)} ${out ? '(Fuera de rango > 0,85)' : '(Dentro de rango 0,30–0,85)'}`);
+
+      col.appendChild(bar);
+      barsRow.appendChild(col);
+
+      const xSpan = document.createElement("span");
+      xSpan.textContent = it.label;
+      xItemsRow.appendChild(xSpan);
+    });
+
+    grpDiv.appendChild(barsRow);
+    diffChart.appendChild(grpDiv);
+
+    xGrpDiv.appendChild(xItemsRow);
+    const indCap = document.createElement("div");
+    indCap.className = "diff-ind-badge";
+    indCap.textContent = `Indicador ${ind.num}`;
+    xGrpDiv.appendChild(indCap);
+    diffXLabels.appendChild(xGrpDiv);
+  });
+
+  // 6. Render Histogram of Grades (bins 1.0-1.9, 2.0-2.9, 3.0-3.9 | 4.0-4.9, 5.0-5.9, 6.0-7.0)
+  const bins = [
+    { label: "1,0–1,9", min: 1.0, max: 1.99, list: [] },
+    { label: "2,0–2,9", min: 2.0, max: 2.99, list: [] },
+    { label: "3,0–3,9", min: 3.0, max: 3.99, list: [] },
+    { label: "4,0–4,9", min: 4.0, max: 4.99, list: [] },
+    { label: "5,0–5,9", min: 5.0, max: 5.99, list: [] },
+    { label: "6,0–7,0", min: 6.0, max: 7.01, list: [] }
+  ];
+
+  students.forEach(s => {
+    const b = bins.find(bin => s.nota >= bin.min && s.nota <= bin.max);
+    if (b) b.list.push(s);
+  });
+
+  const maxCount = Math.max(...bins.map(b => b.list.length), 1);
+  const histChart = document.getElementById("histChart");
+
+  bins.forEach(b => {
+    const binDiv = document.createElement("div");
+    binDiv.className = "hist-bin";
+    const hPct = (b.list.length / maxCount) * 85;
+    const codes = b.list.map(s => `${s.code} (${formatDec(s.nota, 1)})`).join(", ");
+
+    if (b.list.length > 0) {
+      const bar = document.createElement("div");
+      bar.className = "hist-bar";
+      bar.style.height = Math.max(hPct, 14) + "%";
+      bar.textContent = b.list.length;
+      bindTooltip(bar, `<strong>Tramo ${b.label}</strong><br>Estudiantes: ${b.list.length} (${formatDec((b.list.length/students.length)*100, 1)} %)<br>Detalle: ${codes}`);
+      binDiv.appendChild(bar);
+    }
+
+    const lbl = document.createElement("span");
+    lbl.className = "hist-label";
+    lbl.textContent = b.label;
+    binDiv.appendChild(lbl);
+    histChart.appendChild(binDiv);
+  });
+
+  // 7. Students needing support (nota < 4.0 OR >= 2 indicators < 50%)
+  const supportBody = document.getElementById("supportTableBody");
+  const supportStudents = students.filter(s => {
+    const noLogCount = s.inds.filter(v => v < 50).length;
+    return s.nota < 4.0 || noLogCount >= 2;
+  });
+
+  if (supportStudents.length === 0) {
+    supportBody.innerHTML = `
+      <tr>
+        <td colspan="3" style="padding:18px 12px; color:var(--ink-soft);">
+          <strong>✓ Ningún estudiante cumple los criterios de alerta crítica</strong> (0 estudiantes con nota bajo 4,0 y 0 estudiantes con 2 o más indicadores bajo 50 %).<br>
+          <span style="font-size:0.83rem;">Nota: <strong>E6</strong> (nota 4,9) y <strong>E10</strong> (nota 4,6) presentan <strong>1 indicador no logrado</strong> (I5: 28,6 %), por lo que se sugiere seguimiento focalizado en argumentación.</span>
+        </td>
+      </tr>
+    `;
+  } else {
+    supportStudents.forEach(s => {
+      const noLog = s.inds
+        .map((v, idx) => v < 50 ? `I${idx+1} (${formatDec(v,1)}%)` : null)
+        .filter(Boolean)
+        .join(", ");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><strong>${s.code}</strong></td><td class="num">${formatDec(s.nota,1)}</td><td>${noLog || "Ninguno"}</td>`;
+      supportBody.appendChild(tr);
+    });
+  }
+
+  // Populate "Ver datos" tables
+  const tIndBody = document.getElementById("tableIndicatorsBody");
+  indicators.forEach(ind => {
+    const lvl = getLevelInfo(ind.avg);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>I${ind.num}.</strong> ${ind.full}</td>
+      <td class="num"><strong>${formatDec(ind.avg, 1)} %</strong></td>
+      <td class="num"><span class="pill ${lvl.cls}">${lvl.text}</span></td>
+      <td class="num">${ind.logrado}</td>
+      <td class="num">${ind.parcial}</td>
+      <td class="num">${ind.nologrado}</td>
+    `;
+    tIndBody.appendChild(tr);
+  });
+
+  const tItemsBody = document.getElementById("tableItemsBody");
+  items.forEach(it => {
+    const out = it.diff > 0.85 || it.diff < 0.30;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${it.code}</strong></td>
+      <td>${it.label}</td>
+      <td class="num">I${it.ind}</td>
+      <td class="num">${formatDec(it.max, 3)}</td>
+      <td class="num">${formatDec(it.avg, 3)}</td>
+      <td class="num"><strong>${formatDec(it.diff, 3)}</strong></td>
+      <td>${out ? '<span class="pill pill-nologrado">▲ Fuera de rango (&gt;0,85)</span>' : '<span class="pill pill-logrado">✓ En rango</span>'}</td>
+    `;
+    tItemsBody.appendChild(tr);
+  });
+
+  const tHistBody = document.getElementById("tableHistBody");
+  bins.forEach(b => {
+    const tr = document.createElement("tr");
+    const codes = b.list.length ? b.list.map(s => `${s.code} (${formatDec(s.nota,1)})`).join(", ") : "—";
+    tr.innerHTML = `
+      <td><strong>${b.label}</strong></td>
+      <td class="num">${b.list.length}</td>
+      <td class="num">${formatDec((b.list.length / students.length) * 100, 1)} %</td>
+      <td>${codes}</td>
+    `;
+    tHistBody.appendChild(tr);
+  });
+
+  // Toggle raw data
+  const toggleBtn = document.getElementById("toggleDataBtn");
+  const rawSection = document.getElementById("rawDataSection");
+  function toggleRawData() {
+    const isOpen = rawSection.classList.toggle("open");
+    toggleBtn.setAttribute("aria-expanded", isOpen);
+    toggleBtn.textContent = isOpen ? "✕ Ocultar datos" : "📋 Ver datos de cada gráfico";
+    if (isOpen) rawSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  toggleBtn.addEventListener("click", toggleRawData);
+</script>
+</body>
+</html>
